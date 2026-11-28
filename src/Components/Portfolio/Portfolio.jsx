@@ -1,107 +1,266 @@
 "use client";
+
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import {
+  FiArrowUpRight,
+  FiArrowRight,
+  FiFolder,
+} from "react-icons/fi";
 
 const projectsData = [
-  { title: "E-commerce Website", href: "/projects/ecommerce", category: "Web", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCsGkGhRo_EnQwjuBSYuo3q9pE1_BKL8dqWZqzNa59SIopm54vXjoF920smXxIf1pcSj4z4IqQiTCOav3c-_tz6nYpfK1rEyhkcvU2ZTM5XkTOnuu7A0TL0LX7YjsY6hKyzZUPweqDFg_P8gNK1gtkng9wakHQGxdcUjfVe4dUqCHCxVG05jCs61t_KncZGR81Gn_UMrGaPoyxyLOMgtrLIWzPv__4lLPdwswHPBY6tZzFMR9Lq9j8CQUHoMdg_pU19vtK-t6upQM0_" },
-  { title: "Fitness Mobile App", href: "/projects/fitness", category: "Mobile", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuBn6e6C3kL3Tmifcir9iceO4Kz_xvdixXKb-84cGPZMQi_1cZmX8GOrB_V93-OS5ER8EQb352eUb6YpAsebONpmScYFp4VcpLUO2epLUmxCt8jaBj0SuO0zL48nahEYgST2MdhrmutfiN6401Iqy-MeGzwk0rk_dJ-PiKawhRcrhUHPaHEEQ502Mlg1lkeqTVqkngp-7xij-1as03iJgXR71YS1uxIPW7Vl3FrjSdw-iI1ENbhVaBSJWAWWJKQPNz5zFD4xsiz8GEXG" },
-  { title: "Restaurant Branding", href: "/projects/restaurant", category: "Social", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuAfYw-C0jZCBKx_YtvUnkhvcuel2SW8nDflEUPKMEECDMdbGr5EoYPlROi0rowES7rF9JrKVpVYlFsplWa_szY8DnxukGbFy932n5WzUHSZZ4Rn9v42yud9OUYpNb6NATCdMVHfro4IWMQjlS57OrvyCuRvtGrDC_J_0zE5-xEtO9Eo0snmeoaYzFJPyLYKmPnbWb1y13lY0ttjdeVydC6MR-OBBOGRCd58SlSJvfknax2M68tv8DBxQ7AqvPvE9e-4jVWD8Z1ElJzB" },
+  {
+    id: 1,
+    title: "Gym Website",
+    category: "Web Development",
+    description:
+      "A modern fitness website showcasing gym facilities, membership plans and training services.",
+    image: "/portfolio/p1.png",
+    link: "https://guru-fitness-hub.vercel.app/",
+  },
+  {
+    id: 2,
+    title: "Event Decoration Website",
+    category: "Web Development",
+    description:
+      "A creative website showcasing event decorations, wedding arrangements and celebration services.",
+    image: "/portfolio/p2.png",
+    link: "https://demo3-neon.vercel.app/",
+  },
+  {
+    id: 3,
+    title: "Premium Decoration Website",
+    category: "Web Development",
+    description:
+      "An elegant website featuring premium decoration services, event galleries and customer enquiries.",
+    image: "/portfolio/p3.png",
+    link: "https://demo2-eta-brown.vercel.app/",
+  },
+  {
+    id: 4,
+    title: "Luxury Event Decoration Website",
+    category: "Web Development",
+    description:
+      "A visually rich website concept for luxury weddings, event styling and customised decoration services.",
+    image: "/portfolio/p4.png",
+    link: "https://demo-decorationwalaz.vercel.app/",
+  },
+  {
+    id: 5,
+    title: "Restaurant & Hospitality Website",
+    category: "Web Development",
+    description:
+      "A complete restaurant website showcasing food menus, sweets, accommodation, party halls and contact information.",
+    image: "/portfolio/p5.png",
+    link: "",
+  },
+  {
+    id: 6,
+    title: "GymHisab — Gym Management Software",
+    category: "Software Development",
+    description:
+      "An all-in-one gym management SaaS featuring member management, membership renewals, payment tracking, PDF receipts, WhatsApp reminders, expense management, financial analytics and Excel import and export.",
+    image: "/portfolio/p6.png",
+    link: "https://portfolio-nextjs-41vr.vercel.app/",
+  },
+];
+
+const categories = [
+  "All",
+  "Web Development",
+  "Software Development",
 ];
 
 export default function Portfolio() {
-  const [filter, setFilter] = useState("all");
+  const [filter, setFilter] = useState("All");
 
   const filteredProjects =
-    filter === "all"
+    filter === "All"
       ? projectsData
-      : projectsData.filter((p) => p.category === filter);
+      : projectsData.filter(
+          (project) => project.category === filter,
+        );
 
   return (
-    <div className="bg-[#0e0e0e] text-white">
-      <main className="pt-32">
+    <div className="min-h-screen bg-[#0e0e0e] text-white">
+      <main className="pb-16 pt-28 md:pb-24 md:pt-36">
         {/* Hero */}
-        <section className="text-center px-6 mb-16">
-          <h1 className="text-6xl md:text-8xl font-black mb-6">
-            Our Digital <span className="text-[#e3f700]">Work.</span>
+        <section className="relative mx-auto mb-12 max-w-7xl px-4 text-center sm:px-6 md:mb-16">
+          <span className="text-xs font-bold uppercase tracking-[0.3em] text-yellow-300 sm:text-sm">
+            OUR PORTFOLIO
+          </span>
+
+          <h1 className="mb-6 mt-5 text-4xl font-black tracking-tight sm:text-6xl md:text-8xl">
+            Our Digital{" "}
+            <span className="text-yellow-300">Work.</span>
           </h1>
-          <p className="text-gray-400 max-w-2xl mx-auto mb-10">
-            Architecting high-performance digital ecosystems that bridge
-            imagination and technical precision.
+
+          <p className="mx-auto mb-10 max-w-2xl text-sm leading-relaxed text-gray-400 sm:text-base md:text-lg">
+            Explore our digital creations, from modern business
+            websites to powerful management software designed
+            to help businesses grow.
           </p>
 
           {/* Filters */}
-<div className="flex justify-center">
-  
-  {/* 📱 Mobile Dropdown */}
-  <select
-    value={filter}
-    onChange={(e) => setFilter(e.target.value)}
-    className="block md:hidden px-4 py-3 rounded-full bg-[#131313] text-gray-300 font-semibold outline-none"
-  >
-    {["all", "Web", "Mobile", "Social"].map((cat) => (
-      <option key={cat} value={cat} className="bg-black">
-        {cat}
-      </option>
-    ))}
-  </select>
-
-  {/* 💻 Tablet/Desktop Buttons */}
-  <div className="hidden md:flex gap-3">
-    {["all", "Web", "Mobile", "Social"].map((cat) => (
-      <button
-        key={cat}
-        onClick={() => setFilter(cat)}
-        className={`px-6 py-3 rounded-full font-bold capitalize transition ${
-          filter === cat
-            ? "bg-[#e3f700] text-black"
-            : "bg-[#131313] text-gray-400 hover:text-white"
-        }`}
-      >
-        {cat}
-      </button>
-    ))}
-  </div>
-
-</div>
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+            {categories.map((category) => (
+              <button
+                key={category}
+                type="button"
+                aria-pressed={filter === category}
+                onClick={() => setFilter(category)}
+                className={`cursor-pointer rounded-full border px-4 py-2.5 text-xs font-semibold transition-all duration-300 sm:px-6 sm:py-3 sm:text-sm ${
+                  filter === category
+                    ? "border-yellow-300 bg-yellow-300 text-black"
+                    : "border-white/10 bg-[#131313] text-gray-400 hover:border-yellow-300/40 hover:text-white"
+                }`}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
         </section>
 
-        {/* Projects Grid */}
-        <section className="px-6 pb-32 max-w-7xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredProjects.map((project, i) => (
-            <div
-              key={i}
-              className="bg-[#131313] rounded-xl overflow-hidden hover:shadow-[0_0_30px_rgba(227,247,0,0.1)] transition"
-            >
-              <img
-                src={project.img}
-                className="w-full h-60 object-cover"
+        {/* Projects Section */}
+        <section className="mx-auto max-w-7xl px-4 sm:px-6 md:px-12">
+          {/* Result Count */}
+          <div className="mb-6 flex items-center justify-between border-b border-white/10 pb-4">
+            <p className="text-sm text-gray-400">
+              Showing{" "}
+              <span className="font-semibold text-white">
+                {filteredProjects.length}
+              </span>{" "}
+              {filteredProjects.length === 1
+                ? "project"
+                : "projects"}
+            </p>
+
+            <span className="text-xs font-medium text-yellow-300">
+              {filter === "All" ? "All Projects" : filter}
+            </span>
+          </div>
+
+          {/* Project Cards */}
+          <div className="space-y-6 md:space-y-10">
+            {filteredProjects.map((project) => (
+              <article
+                key={project.id}
+                className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#131313] transition-all duration-500 hover:border-yellow-300/30 hover:shadow-[0_0_40px_rgba(255,242,168,0.08)] md:flex-row"
+              >
+                {/* Image - Left */}
+                <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#1a1a1a] md:w-[55%]">
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 55vw"
+                    className="object-cover object-left-top grayscale-[20%] transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0"
+                  />
+
+                  {/* Project Number */}
+                  <span className="absolute left-4 top-4 rounded-lg border border-white/10 bg-black/70 px-3 py-1.5 text-xs font-bold text-white backdrop-blur-md">
+                    {String(project.id).padStart(2, "0")}
+                  </span>
+                </div>
+
+                {/* Project Details - Right */}
+                <div className="flex min-w-0 flex-1 flex-col items-start justify-center p-5 sm:p-8 lg:p-12">
+                  {/* Category */}
+                  <span className="rounded-full border border-yellow-300/20 bg-yellow-300/10 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-yellow-300 sm:text-xs">
+                    {project.category}
+                  </span>
+
+                  {/* Title */}
+                  <h2 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">
+                    {project.title}
+                  </h2>
+
+                  {/* Description */}
+                  <p className="mt-4 text-sm leading-relaxed text-gray-400 sm:text-base">
+                    {project.description}
+                  </p>
+
+                  {/* Project Link */}
+                  <Link
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-6 inline-flex w-full items-center justify-center gap-3 rounded-lg bg-yellow-300 px-6 py-3.5 text-sm font-bold text-black transition-all duration-300 hover:bg-yellow-400 sm:w-auto"
+                  >
+                    View Project
+
+                    <FiArrowUpRight
+                      size={18}
+                      aria-hidden="true"
+                      className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {/* Empty State */}
+          {filteredProjects.length === 0 && (
+            <div className="flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#131313] px-6 py-16 text-center">
+              <FiFolder
+                size={40}
+                className="mb-4 text-gray-500"
               />
 
-              <div className="p-6">
-                <span className="text-[#e3f700] text-xs uppercase">
-                  {project.category}
-                </span>
+              <h3 className="text-xl font-bold">
+                No projects found
+              </h3>
 
-                <h3 className="text-2xl font-bold mt-2 mb-3">
-                  {project.title}
-                </h3>
+              <p className="mt-2 text-sm text-gray-400">
+                Explore our other project categories.
+              </p>
 
-                <Link href={project.href} className="text-[#e3f700] text-sm font-bold">
-                  View Project →
-                </Link>
-              </div>
+              <button
+                type="button"
+                onClick={() => setFilter("All")}
+                className="mt-5 cursor-pointer rounded-lg bg-yellow-300 px-5 py-2.5 text-sm font-bold text-black"
+              >
+                View All Projects
+              </button>
             </div>
-          ))}
+          )}
         </section>
 
         {/* CTA */}
-        <section className="text-center pb-32">
-          <h2 className="text-4xl md:text-6xl font-black mb-6">
-            Have a project in mind?
-          </h2>
-          <Link href="/contact" className="bg-[#e3f700] text-black px-10 py-4 rounded-full font-bold">
-            Start a Project
-          </Link>
+        <section className="mx-auto mt-16 max-w-7xl px-4 sm:px-6 md:mt-24 md:px-12">
+          <div className="relative overflow-hidden rounded-3xl border border-yellow-300/20 bg-[#131313] px-5 py-12 text-center sm:px-10 md:py-20">
+            {/* Background Glow */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-32 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-yellow-300/10 blur-[100px]"
+            />
+
+            <div className="relative">
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-yellow-300">
+                LET'S WORK TOGETHER
+              </span>
+
+              <h2 className="mb-5 mt-4 text-3xl font-black sm:text-4xl md:text-6xl">
+                Have a project in mind?
+              </h2>
+
+              <p className="mx-auto mb-8 max-w-xl text-sm leading-relaxed text-gray-400 sm:text-base">
+                Whether you need a professional website or
+                custom business software, we can help turn
+                your ideas into reality.
+              </p>
+
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center gap-3 rounded-full bg-yellow-300 px-8 py-4 font-bold text-black transition-all duration-300 hover:bg-yellow-400"
+              >
+                Start a Project
+                <FiArrowRight size={18} />
+              </Link>
+            </div>
+          </div>
         </section>
       </main>
     </div>

@@ -42,11 +42,7 @@ export default function PricingSection() {
                 >
                   {plan.name}
                 </h3>
-                {plan.domain && (
-                  <p className="text-xs text-[#e3f700] mb-3 font-medium">
-                    {plan.domainText}
-                  </p>
-                )}
+               
 
                 <div
                   className={`font-extrabold mb-6 ${

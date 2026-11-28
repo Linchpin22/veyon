@@ -79,13 +79,6 @@ export default function Contact() {
 
               {/* Buttons */}
               <div className="flex flex-col md:flex-row gap-4">
-                <button
-                  type="submit"
-                  className="w-full sm:w-auto justify-center bg-white text-black px-6 md:px-8 py-3 md:py-4 rounded-xl font-bold flex items-center gap-2 hover:scale-[1.02] transition"
-                >
-                  Send Message <FiArrowRight />
-                </button>
-
                 <a
                   href={`https://wa.me/${Constant.Company.whatsapp}`}
                   target="_blank"

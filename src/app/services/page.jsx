@@ -1,37 +1,82 @@
+import Link from "next/link";
+import {
+  FiGlobe,
+  FiMonitor,
+  FiSmartphone,
+  FiTrendingUp,
+  FiSearch,
+  FiLayers,
+  FiArrowUpRight,
+  FiArrowRight,
+  FiCheckCircle,
+  FiMessageSquare,
+  FiPenTool,
+  FiCode,
+  FiSend,
+  FiShield,
+  FiZap,
+  FiHeadphones,
+} from "react-icons/fi";
+
+const SITE_URL = "https://blackgiraffe.in";
+
+const TITLE =
+  "Website, Software & Digital Marketing Services | BlackGiraffe";
+
+const DESCRIPTION =
+  "BlackGiraffe offers professional website development, custom business software, mobile app development, SEO, social media management and landing page design for businesses in India.";
 
 export const metadata = {
-  title: 'Services | BlackGiraffe',
-  description:
-    'Discover the range of digital services offered by BlackGiraffe, including high-end digital product development and innovative solutions.',
+  metadataBase: new URL(SITE_URL),
+
+  title: TITLE,
+  description: DESCRIPTION,
+
+  keywords: [
+    "Website Development",
+    "Software Development",
+    "Custom Business Software",
+    "Web Development Kanpur",
+    "Website Design India",
+    "SaaS Development",
+    "Digital Marketing",
+    "SEO Services",
+    "Gym Management Software",
+    "Restaurant Website Development",
+    "BlackGiraffe",
+  ],
 
   alternates: {
-    canonical: 'https://blackgiraffe.in/services',
+    canonical: `${SITE_URL}/services`,
   },
 
   openGraph: {
-    title: 'Services | BlackGiraffe',
-    description:
-      'Discover the range of digital services offered by BlackGiraffe, including high-end digital product development and innovative solutions.',
-    url: 'https://blackgiraffe.in/services',
-    type: 'website',
-    siteName: 'BlackGiraffe',
+    title: TITLE,
+    description: DESCRIPTION,
+    url: `${SITE_URL}/services`,
+    type: "website",
+    siteName: "BlackGiraffe",
+    locale: "en_IN",
     images: [
       {
-        url: '/og.png',
+        url: "/og.png",
         width: 1200,
         height: 630,
-        alt: 'BlackGiraffe',
+        alt: "BlackGiraffe Digital Services",
       },
     ],
   },
 
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/og.png"],
+  },
 
   icons: {
-    icon: [
-      { url: '/blackgiraffe.png', sizes: '32x32', type: 'image/png' },
-      { url: '/blackgiraffe.png', sizes: '16x16', type: 'image/png' },
-    ],
-    apple: '/apple-touch-icon.png',
+    icon: "/blackgiraffe.png",
+    apple: "/apple-touch-icon.png",
   },
 
   robots: {
@@ -43,218 +88,584 @@ export const metadata = {
     },
   },
 };
+
+const services = [
+  {
+    id: "website-development",
+    number: "01",
+    icon: FiGlobe,
+    category: "DIGITAL PRESENCE",
+    title: "Website Development",
+    description:
+      "Your website is your digital storefront. We create professional, responsive and performance-focused websites that build credibility and turn visitors into potential customers.",
+
+    features: [
+      "Business & Corporate Websites",
+      "Gym & Fitness Websites",
+      "Restaurant & Hospitality Websites",
+      "Event & Decoration Websites",
+      "E-commerce Websites",
+      "Self-managed Websites",
+    ],
+
+    benefit:
+      "Build a professional online presence that works for your business around the clock.",
+
+    technologies: [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "CMS",
+    ],
+  },
+  {
+    id: "software-development",
+    number: "02",
+    icon: FiMonitor,
+    category: "BUSINESS AUTOMATION",
+    title: "Custom Software Development",
+    description:
+      "Replace manual registers, repetitive tasks and scattered spreadsheets with intelligent software designed around your business operations.",
+
+    features: [
+      "Business Management Software",
+      "SaaS Product Development",
+      "Membership Management Systems",
+      "Admin Panels & Dashboards",
+      "Payment & Expense Management",
+      "Reports & Business Analytics",
+    ],
+
+    benefit:
+      "Save time, reduce manual work and manage your business from a single platform.",
+
+    technologies: [
+      "Next.js",
+      "Node.js",
+      "Supabase",
+      "PostgreSQL",
+    ],
+  },
+  {
+    id: "app-development",
+    number: "03",
+    icon: FiSmartphone,
+    category: "MOBILE EXPERIENCE",
+    title: "App Development",
+    description:
+      "Bring your business closer to your customers with intuitive mobile experiences designed around usability, accessibility and performance.",
+
+    features: [
+      "Android Applications",
+      "iOS Applications",
+      "Cross-platform Applications",
+      "Progressive Web Apps",
+      "MVP Development",
+      "Mobile UI/UX Design",
+    ],
+
+    benefit:
+      "Make your products and services accessible to customers wherever they are.",
+
+    technologies: [
+      "React Native",
+      "Expo",
+      "REST APIs",
+      "PWA",
+    ],
+  },
+  {
+    id: "social-media-management",
+    number: "04",
+    icon: FiTrendingUp,
+    category: "BRAND GROWTH",
+    title: "Social Media Management",
+    description:
+      "Build a consistent and recognizable brand presence with creative content and digital strategies aligned with your business goals.",
+
+    features: [
+      "Instagram & Facebook Management",
+      "Social Media Post Design",
+      "Content Planning",
+      "Brand Identity & Creatives",
+      "Advertising Campaigns",
+      "Performance Reporting",
+    ],
+
+    benefit:
+      "Connect with your audience, strengthen brand awareness and generate business enquiries.",
+
+    technologies: [
+      "Instagram",
+      "Facebook",
+      "Canva",
+      "Meta Ads",
+    ],
+  },
+  {
+    id: "seo",
+    number: "05",
+    icon: FiSearch,
+    category: "SEARCH VISIBILITY",
+    title: "SEO & Digital Growth",
+    description:
+      "Help potential customers discover your business through search engines with a strong technical foundation and targeted optimization strategies.",
+
+    features: [
+      "Technical SEO",
+      "On-page SEO",
+      "Local SEO",
+      "Keyword Research",
+      "Google Business Profile",
+      "Website Performance Optimization",
+    ],
+
+    benefit:
+      "Improve your search visibility and attract more relevant organic traffic.",
+
+    technologies: [
+      "Google Search Console",
+      "Google Analytics",
+      "PageSpeed Insights",
+    ],
+  },
+  {
+    id: "landing-page-development",
+    number: "06",
+    icon: FiLayers,
+    category: "LEAD GENERATION",
+    title: "Landing Page Development",
+    description:
+      "Focused, visually compelling landing pages designed to communicate your value clearly and encourage visitors to take meaningful action.",
+
+    features: [
+      "Product Launch Pages",
+      "Lead Generation Pages",
+      "Advertising Landing Pages",
+      "SaaS Landing Pages",
+      "Campaign & Promotional Pages",
+      "Contact & Enquiry Integration",
+    ],
+
+    benefit:
+      "Turn your marketing traffic into enquiries, leads and potential customers.",
+
+    technologies: [
+      "Next.js",
+      "Tailwind CSS",
+      "Analytics",
+      "Form Integration",
+    ],
+  },
+];
+
+const process = [
+  {
+    number: "01",
+    icon: FiMessageSquare,
+    title: "Discover",
+    description:
+      "We understand your business, requirements, audience and project objectives.",
+  },
+  {
+    number: "02",
+    icon: FiPenTool,
+    title: "Design",
+    description:
+      "We plan the structure, user experience and visual direction of your project.",
+  },
+  {
+    number: "03",
+    icon: FiCode,
+    title: "Develop",
+    description:
+      "We build, integrate, optimize and test your digital solution.",
+  },
+  {
+    number: "04",
+    icon: FiSend,
+    title: "Deliver",
+    description:
+      "We launch your project, provide a handover and discuss ongoing support.",
+  },
+];
+
+const advantages = [
+  {
+    icon: FiZap,
+    title: "Performance Focused",
+    description:
+      "Fast, responsive digital experiences built with modern technologies.",
+  },
+  {
+    icon: FiShield,
+    title: "Security Conscious",
+    description:
+      "Development practices focused on protecting your business and customer data.",
+  },
+  {
+    icon: FiLayers,
+    title: "Tailored Solutions",
+    description:
+      "Solutions designed around your requirements rather than a one-size-fits-all approach.",
+  },
+  {
+    icon: FiHeadphones,
+    title: "Ongoing Support",
+    description:
+      "Maintenance and support options to help your digital solution evolve.",
+  },
+];
+
 export default function ServicesPage() {
   return (
-    <div className="bg-[#0e0e0e] text-white">
-      <main className="pt-32">
+    <div className="overflow-hidden bg-[#0e0e0e] text-white">
+      <main className="pt-28 md:pt-36">
+        {/* ================= HERO ================= */}
 
-        {/* HERO */}
-        <section className="relative text-center px-6 mb-32">
-          <div className="absolute inset-0">
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#e3f700]/10 rounded-full blur-[120px]" />
+        <section className="relative px-4 pb-16 text-center sm:px-6 md:pb-24">
+          {/* Background Glow */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1/2 top-0 h-[350px] w-[350px] -translate-x-1/2 rounded-full bg-yellow-300/10 blur-[120px] md:h-[600px] md:w-[600px]"
+          />
+
+          <div className="relative mx-auto max-w-5xl">
+            <span className="text-xs font-bold uppercase tracking-[0.3em] text-yellow-300 sm:text-sm">
+              WHAT WE DO
+            </span>
+
+            <h1 className="mt-6 text-4xl font-black leading-tight tracking-tight sm:text-6xl md:text-8xl">
+              Digital Solutions.
+              <span className="block italic text-yellow-300">
+                Real Business Impact.
+              </span>
+            </h1>
+
+            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-gray-400 md:text-xl">
+              From professional websites to custom business
+              software, we build digital solutions that help
+              businesses operate smarter, reach more customers
+              and grow with confidence.
+            </p>
+
+            <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <Link
+                href="/contact"
+                className="inline-flex w-full items-center justify-center gap-3 rounded-full bg-yellow-300 px-8 py-4 font-bold text-black transition hover:bg-yellow-400 sm:w-auto"
+              >
+                Discuss Your Project
+                <FiArrowUpRight size={19} />
+              </Link>
+
+              <Link
+                href="/portfolio"
+                className="inline-flex w-full items-center justify-center gap-3 rounded-full border border-white/20 px-8 py-4 font-semibold text-white transition hover:border-yellow-300 hover:text-yellow-300 sm:w-auto"
+              >
+                Explore Our Work
+                <FiArrowRight size={18} />
+              </Link>
+            </div>
           </div>
-
-          <h1 className="relative z-10 text-6xl md:text-8xl font-extrabold mb-6 bg-gradient-to-b from-white to-neutral-500 bg-clip-text text-transparent">
-            Our Services.
-          </h1>
-
-          <p className="relative z-10 text-gray-400 max-w-2xl mx-auto text-xl">
-            We architect high-performance digital ecosystems that bridge
-            imagination and technical precision.
-          </p>
         </section>
 
-        {/* WEB DEVELOPMENT */}
-        <section className="py-32 border-t border-white/5">
-          <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+        {/* ================= SERVICE NAVIGATION ================= */}
 
-            <div>
-              <div className="inline-block px-4 py-1 rounded-full bg-[#1a1919] text-[#e3f700] text-sm font-bold mb-6">
-                ENGINEERING
-              </div>
+        <section
+          aria-label="Explore services"
+          className="border-y border-white/10 bg-[#131313]"
+        >
+          <div className="mx-auto grid max-w-7xl grid-cols-2 gap-px bg-white/10 sm:grid-cols-3 lg:grid-cols-6">
+            {services.map((service) => {
+              const Icon = service.icon;
 
-              <h2 className="text-5xl font-bold mb-6">
-                Web Development
-              </h2>
+              return (
+                <a
+                  key={service.id}
+                  href={`#${service.id}`}
+                  className="group flex flex-col items-center justify-center gap-3 bg-[#131313] px-3 py-6 text-center transition hover:bg-[#1c1c1c] md:py-8"
+                >
+                  <Icon
+                    size={25}
+                    className="text-yellow-300 transition group-hover:-translate-y-1"
+                  />
 
-              <p className="text-gray-400 mb-8">
-                We build robust, scalable web architectures optimized for
-                performance, SEO, and conversion.
-              </p>
-
-              <ul className="grid md:grid-cols-2 gap-4 text-gray-300">
-                <li>• Business Websites</li>
-                <li>• E-commerce</li>
-                <li>• SaaS Platforms</li>
-                <li>• Custom Apps</li>
-              </ul>
-            </div>
-
-            <div className="bg-[#262626]/40 backdrop-blur-xl p-8 rounded-xl border border-white/10 shadow-[0_0_25px_rgba(227,247,0,0.1)]">
-              <h3 className="font-bold mb-4">Tech Stack</h3>
-              <div className="flex flex-wrap gap-3 text-sm">
-                {["Next.js", "React", "Node.js", "Tailwind", "PostgreSQL"].map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-4 py-2 bg-black rounded-lg border border-white/10"
-                  >
-                    {tech}
+                  <span className="text-xs font-semibold text-gray-300 sm:text-sm">
+                    {service.title}
                   </span>
-                ))}
-              </div>
-            </div>
-
+                </a>
+              );
+            })}
           </div>
         </section>
 
-        {/* APP DEVELOPMENT */}
-        <section className="py-32 border-t border-white/5">
-          <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+        {/* ================= SERVICES ================= */}
 
-            <div className="bg-[#262626]/40 backdrop-blur-xl p-8 rounded-xl border border-white/10">
-              <h3 className="text-2xl font-bold mb-4">
-                Mobile Solutions
-              </h3>
-              <p className="text-gray-400">
-                Native and cross-platform apps built for performance and UX.
-              </p>
-            </div>
+        <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:px-12 md:py-24">
+          <div className="mb-10 max-w-3xl md:mb-16">
+            <span className="text-xs font-bold uppercase tracking-[0.25em] text-yellow-300">
+              OUR EXPERTISE
+            </span>
 
-            <div>
-              <div className="inline-block px-4 py-1 rounded-full bg-[#1a1919] text-[#e3f700] text-sm font-bold mb-6">
-                MOBILE
-              </div>
-
-              <h2 className="text-5xl font-bold mb-6">
-                App Development
-              </h2>
-
-              <ul className="space-y-4 text-gray-300">
-                <li>• iOS & Android Apps</li>
-                <li>• React Native Apps</li>
-                <li>• MVP Development</li>
-                <li>• App UI/UX Design</li>
-              </ul>
-            </div>
-
-          </div>
-        </section>
-
-        {/* SOCIAL MEDIA */}
-        <section className="py-32 border-t border-white/5">
-          <div className="max-w-7xl mx-auto px-6 text-center mb-16">
-            <div className="inline-block px-4 py-1 rounded-full bg-[#1a1919] text-[#e3f700] text-sm font-bold mb-6">
-              GROWTH
-            </div>
-
-            <h2 className="text-5xl font-bold mb-4">
-              Social Media Management
+            <h2 className="mt-4 text-3xl font-black sm:text-4xl md:text-5xl">
+              Everything your business needs
+              <span className="text-yellow-300">
+                {" "}to go digital.
+              </span>
             </h2>
 
-            <p className="text-gray-400 max-w-2xl mx-auto">
-              Elevating your brand presence across digital platforms.
+            <p className="mt-4 leading-relaxed text-gray-400">
+              Explore our range of services designed to solve
+              real business challenges.
             </p>
           </div>
 
-          <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-8">
-            {["Instagram Growth", "Content Design", "Ads Management"].map((item) => (
-              <div
-                key={item}
-                className="bg-[#262626]/40 backdrop-blur-xl p-8 rounded-xl border border-white/10 hover:border-[#e3f700]/30 transition"
+          <div className="space-y-6 md:space-y-10">
+            {services.map((service) => {
+              const Icon = service.icon;
+
+              return (
+                <article
+                  key={service.id}
+                  id={service.id}
+                  className="group scroll-mt-28 overflow-hidden rounded-2xl border border-white/10 bg-[#131313] transition duration-300 hover:border-yellow-300/30"
+                >
+                  <div className="grid lg:grid-cols-[1.1fr_1fr]">
+                    {/* Service Information */}
+                    <div className="relative overflow-hidden p-6 sm:p-8 lg:p-10">
+                      {/* Decorative Number */}
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute right-4 top-0 text-[100px] font-black leading-none text-white/[0.03] sm:text-[140px]"
+                      >
+                        {service.number}
+                      </span>
+
+                      <div className="relative">
+                        <div className="flex items-center gap-4">
+                          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-yellow-300/20 bg-yellow-300/10 text-yellow-300">
+                            <Icon size={27} />
+                          </div>
+
+                          <span className="text-[11px] font-bold uppercase tracking-widest text-yellow-300">
+                            {service.category}
+                          </span>
+                        </div>
+
+                        <h2 className="mt-6 text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">
+                          {service.title}
+                        </h2>
+
+                        <p className="mt-4 text-sm leading-relaxed text-gray-400 sm:text-base">
+                          {service.description}
+                        </p>
+
+                        {/* Business Benefit */}
+                        <div className="mt-6 rounded-xl border-l-2 border-yellow-300 bg-white/[0.03] p-4">
+                          <p className="text-sm font-medium leading-relaxed text-gray-300">
+                            {service.benefit}
+                          </p>
+                        </div>
+
+                        <Link
+                          href="/contact"
+                          className="mt-7 inline-flex w-full items-center justify-center gap-3 rounded-lg bg-yellow-300 px-6 py-3.5 text-sm font-bold text-black transition hover:bg-yellow-400 sm:w-auto"
+                        >
+                          Get a Quote
+                          <FiArrowUpRight size={18} />
+                        </Link>
+                      </div>
+                    </div>
+
+                    {/* Service Deliverables */}
+                    <div className="border-t border-white/10 bg-[#181818] p-6 sm:p-8 lg:border-l lg:border-t-0 lg:p-10">
+                      <h3 className="mb-5 text-lg font-bold">
+                        What we offer
+                      </h3>
+
+                      <ul className="grid gap-4 sm:grid-cols-2">
+                        {service.features.map((feature) => (
+                          <li
+                            key={feature}
+                            className="flex items-start gap-3"
+                          >
+                            <FiCheckCircle
+                              size={17}
+                              aria-hidden="true"
+                              className="mt-0.5 shrink-0 text-yellow-300"
+                            />
+
+                            <span className="text-sm leading-relaxed text-gray-300">
+                              {feature}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      {/* Technologies */}
+                      <div className="mt-8 border-t border-white/10 pt-6">
+                        <h4 className="mb-4 text-xs font-semibold uppercase tracking-widest text-gray-400">
+                          Technologies & Tools
+                        </h4>
+
+                        <div className="flex flex-wrap gap-2">
+                          {service.technologies.map((tech) => (
+                            <span
+                              key={tech}
+                              className="rounded-lg border border-white/10 bg-[#0e0e0e] px-3 py-2 text-xs font-medium text-gray-300"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* ================= DEVELOPMENT PROCESS ================= */}
+
+        <section className="border-y border-white/10 bg-[#131313] px-4 py-16 sm:px-6 md:px-12 md:py-24">
+          <div className="mx-auto max-w-7xl">
+            <div className="mx-auto mb-12 max-w-3xl text-center md:mb-16">
+              <span className="text-xs font-bold uppercase tracking-[0.25em] text-yellow-300">
+                HOW WE WORK
+              </span>
+
+              <h2 className="mt-4 text-3xl font-black sm:text-4xl md:text-5xl">
+                From Idea to{" "}
+                <span className="italic text-yellow-300">
+                  Execution.
+                </span>
+              </h2>
+
+              <p className="mt-4 text-gray-400">
+                A transparent and structured process from
+                your first conversation to project delivery.
+              </p>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {process.map((step) => {
+                const Icon = step.icon;
+
+                return (
+                  <div
+                    key={step.number}
+                    className="relative rounded-2xl border border-white/10 bg-[#0e0e0e] p-6 transition hover:border-yellow-300/30"
+                  >
+                    <span className="absolute right-5 top-4 text-4xl font-black text-white/5">
+                      {step.number}
+                    </span>
+
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-yellow-300/10 text-yellow-300">
+                      <Icon size={23} />
+                    </div>
+
+                    <h3 className="mt-5 text-xl font-bold">
+                      {step.title}
+                    </h3>
+
+                    <p className="mt-3 text-sm leading-relaxed text-gray-400">
+                      {step.description}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* ================= WHY BLACKGIRAFFE ================= */}
+
+        <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:px-12 md:py-24">
+          <div className="mb-12 max-w-3xl">
+            <span className="text-xs font-bold uppercase tracking-[0.25em] text-yellow-300">
+              WHY BLACKGIRAFFE
+            </span>
+
+            <h2 className="mt-4 text-3xl font-black sm:text-4xl md:text-5xl">
+              More than just{" "}
+              <span className="text-yellow-300">
+                development.
+              </span>
+            </h2>
+
+            <p className="mt-4 leading-relaxed text-gray-400">
+              We focus on building digital solutions that
+              create long-term value for your business.
+            </p>
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {advantages.map((item) => {
+              const Icon = item.icon;
+
+              return (
+                <div
+                  key={item.title}
+                  className="rounded-2xl border border-white/10 bg-[#131313] p-6 transition hover:border-yellow-300/30"
+                >
+                  <Icon
+                    size={28}
+                    className="text-yellow-300"
+                  />
+
+                  <h3 className="mt-5 text-lg font-bold">
+                    {item.title}
+                  </h3>
+
+                  <p className="mt-3 text-sm leading-relaxed text-gray-400">
+                    {item.description}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* ================= FINAL CTA ================= */}
+
+        <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 md:px-12 md:pb-24">
+          <div className="relative overflow-hidden rounded-3xl border border-yellow-300/20 bg-[#131313] px-5 py-14 text-center sm:px-10 md:py-24">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-32 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-yellow-300/15 blur-[120px]"
+            />
+
+            <div className="relative">
+              <span className="text-xs font-bold uppercase tracking-[0.25em] text-yellow-300">
+                LET'S BUILD TOGETHER
+              </span>
+
+              <h2 className="mt-5 text-3xl font-black sm:text-5xl md:text-6xl">
+                Your Vision.
+                <span className="block italic text-yellow-300">
+                  Our Expertise.
+                </span>
+              </h2>
+
+              <p className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-gray-400 sm:text-base">
+                Have an idea, a business challenge or a
+                project in mind? Tell us what you need and
+                we will explore the right digital solution
+                for your business.
+              </p>
+
+              <Link
+                href="/contact"
+                className="mt-8 inline-flex items-center justify-center gap-3 rounded-full bg-yellow-300 px-8 py-4 font-bold text-black transition hover:bg-yellow-400"
               >
-                <h3 className="text-xl font-bold mb-4">
-                  {item}
-                </h3>
-                <p className="text-gray-400 text-sm">
-                  Strategic execution designed for growth and engagement.
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* SEO */}
-        <section className="py-32 border-t border-white/5">
-          <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
-
-            <div>
-              <div className="inline-block px-4 py-1 rounded-full bg-[#1a1919] text-[#e3f700] text-sm font-bold mb-6">
-                VISIBILITY
-              </div>
-
-              <h2 className="text-5xl font-bold mb-6">
-                SEO Optimization
-              </h2>
-
-              <p className="text-gray-400 mb-8">
-                Technical SEO, keyword research, and ranking strategies.
-              </p>
-
-              <div className="space-y-6 text-gray-300">
-                <div>
-                  <h4 className="font-bold">Technical SEO</h4>
-                  <p className="text-gray-500 text-sm">
-                    Speed, structure, indexing optimization.
-                  </p>
-                </div>
-
-                <div>
-                  <h4 className="font-bold">Keyword Research</h4>
-                  <p className="text-gray-500 text-sm">
-                    High-intent search targeting.
-                  </p>
-                </div>
-              </div>
+                Start Your Project
+                <FiArrowUpRight size={20} />
+              </Link>
             </div>
-
-            <div className="bg-[#262626]/40 backdrop-blur-xl h-[400px] rounded-xl border border-white/10" />
-
           </div>
         </section>
-
-        {/* LANDING PAGE */}
-        <section className="py-32 border-t border-white/5">
-          <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
-
-            <div className="bg-[#262626]/40 backdrop-blur-xl h-[400px] rounded-xl border border-white/10" />
-
-            <div>
-              <div className="inline-block px-4 py-1 rounded-full bg-[#1a1919] text-[#e3f700] text-sm font-bold mb-6">
-                CONVERSION
-              </div>
-
-              <h2 className="text-5xl font-bold mb-6">
-                Landing Page Design
-              </h2>
-
-              <p className="text-gray-400 mb-8">
-                High-impact landing pages engineered for conversion.
-              </p>
-
-              <div className="grid grid-cols-2 gap-4">
-                <div className="bg-[#1a1919] p-6 rounded-xl">
-                  SaaS Pages
-                </div>
-                <div className="bg-[#1a1919] p-6 rounded-xl">
-                  Sales Funnels
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </section>
-
-        {/* CTA */}
-        <section className="text-center py-32 border-t border-white/5">
-          <h2 className="text-4xl md:text-6xl font-black mb-8">
-            Let’s Build Something Great
-          </h2>
-
-          <button className="bg-[#e3f700] text-black px-10 py-4 rounded-xl font-bold hover:shadow-[0_0_30px_rgba(227,247,0,0.3)]">
-            Start a Project
-          </button>
-        </section>
-
       </main>
     </div>
   );

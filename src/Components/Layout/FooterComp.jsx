@@ -45,16 +45,6 @@ export default function FooterComp() {
             <div className="flex flex-wrap gap-3">
               {[
                 {
-                  href: Constant.Company.instagram,
-                  icon: <FaInstagram />,
-                  label: "Instagram",
-                },
-                {
-                  href: Constant.Company.linkedin,
-                  icon: <FaLinkedin />,
-                  label: "LinkedIn",
-                },
-                {
                   href: `https://wa.me/${Constant.Company.whatsapp}`,
                   icon: <FaWhatsapp />,
                   label: "WhatsApp",
